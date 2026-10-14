@@ -8,7 +8,7 @@ import java.time.LocalDate;
 public record VideojuegoCreateDTO(
         @NotBlank @Size(max= 150) String titulo,
         @NotNull @PositiveOrZero BigDecimal precio,
-        @NotNull @PositiveOrZero LocalDate fechaLanzamiento,
+        @NotNull @PastOrPresent LocalDate fechaLanzamiento,
         @NotNull Long estudioId
         ) {
 
