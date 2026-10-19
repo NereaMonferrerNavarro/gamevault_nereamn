@@ -2,6 +2,9 @@ package com.nereamn.gamevault.catalogo;
 
 import com.nereamn.gamevault.catalogo.dto.EstudioCreateDTO;
 import com.nereamn.gamevault.catalogo.dto.EstudioResponseDTO;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,10 +20,21 @@ public class EstudioController {
 
     private final EstudioService estudioService;
 
+    @Operation(summary = "Listar todos los estudios")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Lista de estudios (puede estar vacía)")
+    })
+
     @GetMapping
     public ResponseEntity<List<EstudioResponseDTO>> getAll() {
         return ResponseEntity.ok(estudioService.findAll());
     }
+
+    @Operation(summary = "Obtener un estudio por su id")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Estudio encontrado"),
+            @ApiResponse(responseCode = "404", description = "No existe ningún estudio con ese id")
+    })
 
     @GetMapping("/{id}")
     public ResponseEntity<EstudioResponseDTO> getById(
@@ -28,6 +42,13 @@ public class EstudioController {
     ) {
         return ResponseEntity.ok(estudioService.findById(id));
     }
+
+    @Operation(summary = "Crear un estudio nuevo")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Estudio creado correctamente"),
+            @ApiResponse(responseCode = "400", description = "El cuerpo de la petición no supera las validaciones"),
+            @ApiResponse(responseCode = "404", description = "El estudio indicado no existe")
+    })
 
     @PostMapping
     public ResponseEntity<EstudioResponseDTO> create(
@@ -38,6 +59,13 @@ public class EstudioController {
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 
+    @Operation(summary = "Actualizar un estudio existente")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Estudio actualizado correctamente"),
+            @ApiResponse(responseCode = "400", description = "El cuerpo de la petición no supera las validaciones"),
+            @ApiResponse(responseCode = "404", description = "No existe ningún estudio con ese id")
+    })
+
     @PutMapping("/{id}")
     public ResponseEntity<EstudioResponseDTO> update(
             @PathVariable Long id,
@@ -45,6 +73,12 @@ public class EstudioController {
     ) {
         return ResponseEntity.ok(estudioService.update(id, dto));
     }
+
+    @Operation(summary = "Borrar un estudio")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Estudio borrado correctamente"),
+            @ApiResponse(responseCode = "404", description = "No existe ningún estudio con ese id")
+    })
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(
