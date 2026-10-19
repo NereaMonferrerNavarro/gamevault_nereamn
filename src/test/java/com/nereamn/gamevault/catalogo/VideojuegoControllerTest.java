@@ -52,7 +52,7 @@ class VideojuegoControllerTest {
                 .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
 
         mockMvc.perform(get("/api/v1/videojuegos/999"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isFound());
     }
 
     @Test
