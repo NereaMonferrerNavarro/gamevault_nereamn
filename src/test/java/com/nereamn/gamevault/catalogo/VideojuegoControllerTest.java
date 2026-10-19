@@ -1,0 +1,125 @@
+package com.nereamn.gamevault.catalogo;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import org.springframework.http.MediaType;
+
+import com.nereamn.gamevault.catalogo.dto.VideojuegoResponseDTO;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.HttpStatus;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.when;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(VideojuegoController.class)
+@AutoConfigureMockMvc(addFilters = false)
+class VideojuegoControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockitoBean
+    private VideojuegoService videojuegoService;
+
+    @Test
+    void getAll_DebeDevolverListaDeVideojuegos() throws Exception {
+        var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games");
+        when(videojuegoService.findAll()).thenReturn(List.of(dto));
+
+        mockMvc.perform(get("/api/v1/videojuegos"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].titulo").value("Hades"));
+    }
+
+    @Test
+    void getById_DebeDevolver404_CuandoNoExiste() throws Exception {
+        when(videojuegoService.findById(999L))
+                .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
+
+        mockMvc.perform(get("/api/v1/videojuegos/999"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void create_DebeDevolver201_CuandoEsValido() throws Exception {
+        var dto = new VideojuegoResponseDTO(
+                1L,
+                "Hades",
+                new BigDecimal("24.99"),
+                LocalDate.of(2020, 9, 17),
+                "Supergiant Games"
+        );
+
+        String json = """
+        {
+        "titulo": "Hades",
+        "precio": 24.99,
+        "fechaLanzamiento": "2020-09-17",
+        "estudioId": 1
+        }
+        """;
+
+        when(videojuegoService.create(
+                org.mockito.ArgumentMatchers.any()
+        )).thenReturn(dto);
+
+        mockMvc.perform(post("/api/v1/videojuegos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
+    void update_DebeDevolver200_CuandoEsValido() throws Exception {
+        var dto = new VideojuegoResponseDTO(
+                1L,
+                "Hades II",
+                new BigDecimal("29.99"),
+                LocalDate.of(2024, 5, 6),
+                "Supergiant Games"
+        );
+
+        String json = """
+            {
+                "titulo": "Hades II",
+                "precio": 29.99,
+                "fechaLanzamiento": "2024-05-06",
+                "estudioId": "1"
+            }
+            """;
+
+        when(videojuegoService.update(
+                org.mockito.ArgumentMatchers.eq(1L),
+                org.mockito.ArgumentMatchers.any()
+        )).thenReturn(dto);
+
+        mockMvc.perform(put("/api/v1/videojuegos/1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void delete_DebeDevolver204_CuandoExiste() throws Exception {
+        doNothing().when(videojuegoService).delete(1L);
+
+        mockMvc.perform(delete("/api/v1/videojuegos/1"))
+                .andExpect(status().isNoContent());
+    }
+
+}
