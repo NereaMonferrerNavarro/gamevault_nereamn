@@ -75,6 +75,21 @@ public class VideojuegoService {
         videojuegoRepository.delete(videojuego);
     }
 
+    public List<VideojuegoResponseDTO> findByEstudioIdOrderByPrecioDesc(Long estudioId) {
+        return videojuegoRepository.findByEstudioIdOrderByPrecioDesc(estudioId)
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
+
+    public List<VideojuegoResponseDTO> findByTituloContainingIgnoreCase(String fragmento) {
+        return videojuegoRepository.findByTituloContainingIgnoreCase(fragmento)
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
+
+
 }
 
 

@@ -85,4 +85,16 @@ public class VideojuegoController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/por-estudio/{estudioId}")
+    public ResponseEntity<List <VideojuegoResponseDTO>> findByEstudioIdOrderByPrecioDesc(@PathVariable Long estudioId){
+        return ResponseEntity.ok(videojuegoService.findByEstudioIdOrderByPrecioDesc(estudioId));
+    }
+
+    @GetMapping("/buscar")
+    public ResponseEntity<List <VideojuegoResponseDTO>> findByTituloContainingIgnoreCase(@RequestParam String titulo){
+        return ResponseEntity.ok(videojuegoService.findByTituloContainingIgnoreCase(titulo));
+    }
+
+
+
 }
