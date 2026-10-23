@@ -4,10 +4,12 @@ import com.nereamn.gamevault.catalogo.dto.EstudioCreateDTO;
 import com.nereamn.gamevault.catalogo.dto.EstudioResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -15,6 +17,7 @@ import java.util.List;
 public class EstudioService {
 
     private final EstudioRepository estudioRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     @Transactional(readOnly = true)
     public List<EstudioResponseDTO> findAll() {
@@ -75,6 +78,21 @@ public class EstudioService {
                 e.getId(),
                 e.getNombre(),
                 e.getPais()
+        );
+    }
+
+    @Transactional
+    public void ajustarPrecio(Long id, BigDecimal porcentaje){
+        if (!estudioRepository.existsById(id)){
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Estudio no encontrado"
+            );
+        }
+
+        jdbcTemplate.update(
+                "CALL ajustar_precio_estudio (?, ?)",
+                id, porcentaje
         );
     }
 }

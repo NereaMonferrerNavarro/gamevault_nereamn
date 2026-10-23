@@ -39,7 +39,7 @@ public class VideojuegoService {
 
     @Transactional
     public VideojuegoResponseDTO create(VideojuegoCreateDTO dto){
-        Estudio  estudio= estudioRepository
+        Estudio estudio = estudioRepository
                 .findById(dto.estudioId())
                 .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Estudio no encontrado"));
         Videojuego videojuego= new Videojuego();

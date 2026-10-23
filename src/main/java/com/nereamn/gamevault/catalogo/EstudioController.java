@@ -1,5 +1,6 @@
 package com.nereamn.gamevault.catalogo;
 
+import com.nereamn.gamevault.catalogo.dto.AjustePrecioDTO;
 import com.nereamn.gamevault.catalogo.dto.EstudioCreateDTO;
 import com.nereamn.gamevault.catalogo.dto.EstudioResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/estudios")
+@RequestMapping("/api/v1/estudio")
 @RequiredArgsConstructor
 public class EstudioController {
 
@@ -88,4 +89,24 @@ public class EstudioController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @Operation(summary = "Aplicar porcentaje")
+    @ApiResponses(
+            {
+                @ApiResponse(responseCode = "204", description = "Borrado correctamente"),
+                @ApiResponse(responseCode = "400", description = "El cuerpo de petición no supera las validaciones"),
+                    @ApiResponse(responseCode = "404", description = "No existe ningún estudio con ese id")
+            }
+    )
+
+    @PostMapping("/{id}/ajustar-precio")
+    public ResponseEntity<Void> ajustePrecio(
+            @PathVariable Long id,
+            @Valid @RequestBody AjustePrecioDTO dto) {
+
+        estudioService.ajustarPrecio(id, dto.porcentaje());
+        return ResponseEntity.noContent().build();
+    }
+
+
 }
