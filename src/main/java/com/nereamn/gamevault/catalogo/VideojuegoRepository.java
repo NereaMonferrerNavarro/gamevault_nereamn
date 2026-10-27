@@ -8,5 +8,6 @@ public interface VideojuegoRepository  extends JpaRepository<Videojuego, Long> {
 
     List<Videojuego> findByEstudioIdOrderByPrecioDesc(Long estudioId);
     List<Videojuego> findByTituloContainingIgnoreCase(String fragmento);
+    List<Videojuego> findTop5ByOrderByFechaLanzamientoDesc();
 
 }

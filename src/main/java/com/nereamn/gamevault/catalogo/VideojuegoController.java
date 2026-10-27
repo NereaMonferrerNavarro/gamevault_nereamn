@@ -95,6 +95,15 @@ public class VideojuegoController {
         return ResponseEntity.ok(videojuegoService.findByTituloContainingIgnoreCase(titulo));
     }
 
+    @Operation(summary = "Listar los 5 videojuegos más recientes")
+    @ApiResponses(
+            {
+                    @ApiResponse(responseCode = "200", description = "Listado obtenido correctamente")
+            })
 
+    @GetMapping("/top")
+    public ResponseEntity<List<VideojuegoResponseDTO>> getTopNovedades(){
+        return ResponseEntity.ok(videojuegoService.getTopNovedades());
+    }
 
 }

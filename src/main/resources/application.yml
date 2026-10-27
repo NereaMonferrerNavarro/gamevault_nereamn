@@ -1,5 +1,9 @@
 spring:
   application:
     name: gamevault
+    management:
+      endpoint:
+        health:
+          show-details: always
 
 
