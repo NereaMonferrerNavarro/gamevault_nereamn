@@ -1,6 +1,10 @@
 package com.nereamn.gamevault.catalogo;
+import static org.mockito.ArgumentMatchers.any;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.MediaType;
 
 import com.nereamn.gamevault.catalogo.dto.VideojuegoResponseDTO;
@@ -37,13 +41,15 @@ class VideojuegoControllerTest {
     private VideojuegoService videojuegoService;
 
     @Test
-    void getAll_DebeDevolverListaDeVideojuegos() throws Exception {
+    void getAll_DebeDevolverVideojuegosPaginados() throws Exception {
         var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games");
-        when(videojuegoService.findAll()).thenReturn(List.of(dto));
+        Page<VideojuegoResponseDTO> pagina = new PageImpl<>(List.of(dto));
+
+        when(videojuegoService.findAllPaginated(any(), any())).thenReturn(pagina);
 
         mockMvc.perform(get("/api/v1/videojuegos"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].titulo").value("Hades"));
+                .andExpect(jsonPath("$.content[0].titulo").value("Hades"));
     }
 
     @Test
@@ -75,7 +81,7 @@ class VideojuegoControllerTest {
         """;
 
         when(videojuegoService.create(
-                org.mockito.ArgumentMatchers.any()
+                any()
         )).thenReturn(dto);
 
         mockMvc.perform(post("/api/v1/videojuegos")
@@ -105,7 +111,7 @@ class VideojuegoControllerTest {
 
         when(videojuegoService.update(
                 org.mockito.ArgumentMatchers.eq(1L),
-                org.mockito.ArgumentMatchers.any()
+                any()
         )).thenReturn(dto);
 
         mockMvc.perform(put("/api/v1/videojuegos/1")
