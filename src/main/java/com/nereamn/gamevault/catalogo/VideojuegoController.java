@@ -31,7 +31,12 @@ public class VideojuegoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<VideojuegoResponseDTO> getById(@PathVariable Long id) {
+        throw new RuntimeException("Fallo simulado");
+        /*
         return ResponseEntity.ok(videojuegoService.findById(id));
+
+         */
+
     }
 
     /*

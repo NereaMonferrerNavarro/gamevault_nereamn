@@ -24,9 +24,11 @@ public class VideojuegoService {
 
     @Transactional(readOnly = true)
     public VideojuegoResponseDTO findById(Long id) {
+
         return videojuegoRepository.findById(id)
                 .map(this::mapToDTO)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
+
     }
 
     private VideojuegoResponseDTO mapToDTO(Videojuego v) {
