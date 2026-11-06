@@ -114,6 +114,18 @@ public class VideojuegoService {
                 .map(this::mapToDTO);
    }
 
+    @Transactional(readOnly = true)
+    public List<VideojuegoResponseDTO> buscarPorEstudio(String nombreEstudio) {
+        return videojuegoRepository.findByNombreEstudio(nombreEstudio).stream()
+                .map(this::mapToDTO)
+                .toList();
+    }
+
+    @Transactional
+    public int aplicarDescuento(Long estudioId) {
+        return videojuegoRepository.aplicarDescuento(estudioId);
+    }
+
 }
 
 

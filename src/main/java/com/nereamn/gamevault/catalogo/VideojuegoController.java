@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import org.springframework.data.domain.Pageable;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/videojuegos")
@@ -31,11 +32,8 @@ public class VideojuegoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<VideojuegoResponseDTO> getById(@PathVariable Long id) {
-        throw new RuntimeException("Fallo simulado");
-        /*
-        return ResponseEntity.ok(videojuegoService.findById(id));
 
-         */
+        return ResponseEntity.ok(videojuegoService.findById(id));
 
     }
 
@@ -132,6 +130,25 @@ public class VideojuegoController {
             @PageableDefault (size = 20) Pageable pageable) {
 
         return ResponseEntity.ok(videojuegoService.findAllPaginated(filtro, pageable));
+    }
+
+    @Operation(summary = "Listar los videojuegos publicados por un estudio, buscando por su nombre exacto")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Videojuegos del estudio indicado (vacía si no tiene ninguno, o si el nombre no existe)")
+    })
+    @GetMapping("/por-nombre-de-estudio/{nombre}")
+    public ResponseEntity<List<VideojuegoResponseDTO>> getPorNombreEstudio(@PathVariable String nombre) {
+        return ResponseEntity.ok(videojuegoService.buscarPorEstudio(nombre));
+    }
+
+    @Operation(summary = "Aplicar un descuento del 10% a todos los videojuegos de un estudio")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Descuento aplicado; el cuerpo indica cuántos videojuegos se han visto afectados")
+    })
+    @PostMapping("/descuento/{estudioId}")
+    public ResponseEntity<Map<String, Integer>> aplicarDescuento(@PathVariable Long estudioId) {
+        int actualizados = videojuegoService.aplicarDescuento(estudioId);
+        return ResponseEntity.ok(Map.of("videojuegosActualizados", actualizados));
     }
 
     }

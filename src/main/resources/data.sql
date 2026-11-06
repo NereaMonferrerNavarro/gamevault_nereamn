@@ -24,4 +24,6 @@ INSERT INTO videojuego (titulo, precio, fecha_lanzamiento, estudio_id) VALUES
                                                                            ('Undertale', 9.99, '2015-09-15', 4),
                                                                            ('Mark of the Ninja', 14.99, '2012-09-07', 5),
                                                                            ('Don''t Starve', 14.99, '2013-04-23', 5),
-                                                                           ('Oxygen Not Included', 24.99, '2019-07-30', 5);
+                                                                           ('Oxygen Not Included', 24.99, '2019-07-30', 5),
+                                                                            ('Minecraft', 20 , '2011-11-18', 5 ),
+                                                                            ('Baldurs''s Gate III', 45.99, '2023-08-03', 5);

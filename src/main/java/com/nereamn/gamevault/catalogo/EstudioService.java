@@ -1,6 +1,8 @@
 package com.nereamn.gamevault.catalogo;
 
 import com.nereamn.gamevault.catalogo.dto.EstudioCreateDTO;
+import com.nereamn.gamevault.catalogo.dto.EstudioRankingConPosicionDTO;
+import com.nereamn.gamevault.catalogo.dto.EstudioRankingDTO;
 import com.nereamn.gamevault.catalogo.dto.EstudioResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -94,5 +96,29 @@ public class EstudioService {
                 "CALL ajustar_precio_estudio (?, ?)",
                 id, porcentaje
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<EstudioRankingDTO> obtenerRanking(){
+        return estudioRepository.rankingPorNumeroDeVideojuegos()
+                .stream()
+                .map(e -> new EstudioRankingDTO(e.getNombre(), e.getVideojuegos().size()))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<EstudioRankingConPosicionDTO> obtenerRankingConPosicion() {
+        return estudioRepository.rankingConPosicion()
+                .stream()
+                .map(
+                        fila -> new EstudioRankingConPosicionDTO(
+                                (String) fila[0],
+                                ((Number) fila[1]).intValue(),
+                                ((Number) fila[2]).intValue()
+                        )
+                )
+
+                .toList();
+
     }
 }

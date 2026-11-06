@@ -1,8 +1,6 @@
 package com.nereamn.gamevault.catalogo;
 
-import com.nereamn.gamevault.catalogo.dto.AjustePrecioDTO;
-import com.nereamn.gamevault.catalogo.dto.EstudioCreateDTO;
-import com.nereamn.gamevault.catalogo.dto.EstudioResponseDTO;
+import com.nereamn.gamevault.catalogo.dto.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -108,5 +106,23 @@ public class EstudioController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(summary = "Ranking de estudios por número de videojuegos publicados")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Ranking completo, ordenado de más a menos videojuegos")
+    })
+
+    @GetMapping("/ranking")
+    public ResponseEntity<List<EstudioRankingDTO>> getRanking(){
+        return ResponseEntity.ok(estudioService.obtenerRanking());
+    }
+
+    @Operation(summary = "Ranking de estudios con su posición numérica")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Ranking completo, con la posición de cada estudio ya calculada")
+    })
+    @GetMapping("/ranking-con-posicion")
+    public ResponseEntity<List<EstudioRankingConPosicionDTO>> getRankingConPosicion(){
+        return ResponseEntity.ok(estudioService.obtenerRankingConPosicion());
+    }
 
 }
