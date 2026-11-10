@@ -21,6 +21,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 
 import static org.mockito.Mockito.doNothing;
@@ -42,7 +43,7 @@ class VideojuegoControllerTest {
 
     @Test
     void getAll_DebeDevolverVideojuegosPaginados() throws Exception {
-        var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games");
+        var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games", Map.of());
         Page<VideojuegoResponseDTO> pagina = new PageImpl<>(List.of(dto));
 
         when(videojuegoService.findAllPaginated(any(), any())).thenReturn(pagina);
@@ -63,13 +64,7 @@ class VideojuegoControllerTest {
 
     @Test
     void create_DebeDevolver201_CuandoEsValido() throws Exception {
-        var dto = new VideojuegoResponseDTO(
-                1L,
-                "Hades",
-                new BigDecimal("24.99"),
-                LocalDate.of(2020, 9, 17),
-                "Supergiant Games"
-        );
+        var dto = new VideojuegoResponseDTO(2L, "Celeste", new BigDecimal("19.99"), LocalDate.of(2018, 1, 25), "Extremely OK Games", Map.of());
 
         String json = """
         {
@@ -92,13 +87,8 @@ class VideojuegoControllerTest {
 
     @Test
     void update_DebeDevolver200_CuandoEsValido() throws Exception {
-        var dto = new VideojuegoResponseDTO(
-                1L,
-                "Hades II",
-                new BigDecimal("29.99"),
-                LocalDate.of(2024, 5, 6),
-                "Supergiant Games"
-        );
+        var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("14.99"), LocalDate.of(2020, 9, 17), "Supergiant Games", Map.of());
+
 
         String json = """
             {
@@ -127,5 +117,6 @@ class VideojuegoControllerTest {
         mockMvc.perform(delete("/api/v1/videojuegos/1"))
                 .andExpect(status().isNoContent());
     }
+
 
 }

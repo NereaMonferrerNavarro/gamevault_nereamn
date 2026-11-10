@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 
 import static javax.management.Query.and;
 
@@ -33,7 +34,7 @@ public class VideojuegoService {
 
     private VideojuegoResponseDTO mapToDTO(Videojuego v) {
         return new VideojuegoResponseDTO(
-                v.getId(), v.getTitulo(), v.getPrecio(), v.getFechaLanzamiento(), v.getEstudio().getNombre()
+                v.getId(), v.getTitulo(), v.getPrecio(), v.getFechaLanzamiento(), v.getEstudio().getNombre(), v.getDetallesPlataforma()
         );
     }
 
@@ -48,6 +49,7 @@ public class VideojuegoService {
         videojuego.setPrecio(dto.precio());
         videojuego.setFechaLanzamiento(dto.fechaLanzamiento());
         videojuego.setEstudio(estudio);
+        videojuego.setDetallesPlataforma(dto.detallesPlataforma());
         return mapToDTO(videojuegoRepository.save(videojuego));
     }
 
@@ -62,6 +64,7 @@ public class VideojuegoService {
         videojuego.setPrecio(dto.precio());
         videojuego.setFechaLanzamiento(dto.fechaLanzamiento());
         videojuego.setEstudio(estudio);
+        videojuego.setDetallesPlataforma(dto.detallesPlataforma());
         return mapToDTO(videojuegoRepository.save(videojuego));
     }
 
