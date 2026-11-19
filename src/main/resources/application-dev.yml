@@ -2,6 +2,7 @@ spring:
   config:
     activate:
       on-profile: dev
+    import: "optional:application-dev-local.yml"
 
   datasource:
     url: jdbc:postgresql://postgres:5432/gamevault_db
@@ -22,3 +23,7 @@ springdoc:
   swagger-ui:
     path: /documentacion
     operations-sorter: method
+
+gamevault:
+  jwt:
+    expiration-minutes: 60
