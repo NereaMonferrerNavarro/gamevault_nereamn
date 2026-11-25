@@ -88,4 +88,6 @@ public class AuthController {
 
         return ResponseEntity.ok(new AuthMeResponse(authentication.getName(), roles));
     }
+
+
 }

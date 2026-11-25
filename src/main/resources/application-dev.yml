@@ -27,3 +27,7 @@ springdoc:
 gamevault:
   jwt:
     expiration-minutes: 60
+
+logging:
+  level:
+    org.springframework.security: DEBUG
