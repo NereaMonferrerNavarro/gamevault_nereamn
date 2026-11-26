@@ -10,6 +10,7 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
       POSTGRES_DB: gamevault_db
       POSTGRES_USER: gamevault_user
       POSTGRES_PASSWORD: password123

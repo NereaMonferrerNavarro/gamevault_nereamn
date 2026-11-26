@@ -56,10 +56,10 @@ public class VideojuegoService {
     @Transactional
     public VideojuegoResponseDTO update(Long id, VideojuegoCreateDTO dto){
         Videojuego videojuego= videojuegoRepository.findById(id)
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "libro no encontrado"));
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
         Estudio estudio = estudioRepository
                 .findById(dto.estudioId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Editorial no encontrada"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
         videojuego.setTitulo(dto.titulo());
         videojuego.setPrecio(dto.precio());
         videojuego.setFechaLanzamiento(dto.fechaLanzamiento());
